@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se você usar este projeto, cite-o conforme os metadados abaixo."
+title: "ANTT-Tabela-Frete"
+type: software
+authors:
+  - family-names: "Rodrigues"
+    given-names: "Gustavo"
+    alias: "g10rodrigues"
+license: "MIT"
+abstract: "Base SQL pública da tabela de frete ANTT, com schema, seeds, views e exemplos de consulta em MySQL 8."
+url: "https://github.com/g10rodrigues"

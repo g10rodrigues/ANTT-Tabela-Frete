@@ -1,0 +1,66 @@
+-- =========================================================
+-- EXEMPLOS DE CONSULTAS
+-- =========================================================
+
+-- 1. Listar todos os tipos de carga.
+SELECT
+    ID_TIPO_CARGA,
+    NOME
+FROM ANTT_TIPO_CARGA
+ORDER BY ID_TIPO_CARGA;
+
+-- 2. Listar a homologação ativa.
+SELECT
+    ID_HOMOLOGACAO,
+    NUMERO_PORTARIA,
+    DATA_PORTARIA,
+    DATA_HOMOLOGACAO,
+    PROCESSO,
+    PRECO_DIESEL_S10,
+    ATIVO
+FROM ANTT_HOMOLOGACAO
+WHERE ATIVO = 1
+ORDER BY DATA_HOMOLOGACAO DESC;
+
+-- 3. Consultar valores consolidados.
+SELECT
+    ID_VALOR_TABELA,
+    NUMERO_PORTARIA,
+    TIPO_TABELA,
+    TIPO_CARGA,
+    COEFICIENTE_CUSTO,
+    UNIDADE,
+    QTD_EIXO,
+    VALOR
+FROM VW_CONSOLIDADO
+ORDER BY
+    ID_TIPO_TABELA,
+    ID_TIPO_CARGA,
+    ID_COEFICIENTE_CUSTO,
+    QTD_EIXO
+LIMIT 50;
+
+-- 4. Consultar valor por tipo de carga, tipo de tabela, coeficiente e eixo.
+SET @ID_TIPO_CARGA = 5;
+SET @ID_TIPO_TABELA = 1;
+SET @ID_COEFICIENTE_CUSTO = 1;
+SET @QTD_EIXO = 6;
+
+SELECT
+    ID_HOMOLOGACAO,
+    NUMERO_PORTARIA,
+    ID_TIPO_TABELA,
+    TIPO_TABELA,
+    ID_TIPO_CARGA,
+    TIPO_CARGA,
+    ID_COEFICIENTE_CUSTO,
+    COEFICIENTE_CUSTO,
+    UNIDADE,
+    QTD_EIXO,
+    VALOR
+FROM VW_CONSOLIDADO
+WHERE ID_TIPO_CARGA = @ID_TIPO_CARGA
+  AND ID_TIPO_TABELA = @ID_TIPO_TABELA
+  AND ID_COEFICIENTE_CUSTO = @ID_COEFICIENTE_CUSTO
+  AND QTD_EIXO = @QTD_EIXO
+  AND ATIVO = 1;
